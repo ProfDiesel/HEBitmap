@@ -80,6 +80,7 @@ HEBitmap* _HEBitmap_fromLCDBitmap(LCDBitmap *lcd_bitmap, int isOwner)
     
     int rowbytes_aligned = ((bw + 31) / 32) * 4;
     size_t data_size = rowbytes_aligned * bh;
+    data_size += 4; // bitmap_draw may overread of a word
     
     uint8_t *data = playdate->system->realloc(NULL, data_size);
     
